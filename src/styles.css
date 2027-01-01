@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light;
+  --plum: #2b1230;
+  --coral: #ff6d4a;
+  --blush: #ffe6dc;
+  --paper: #fff6f1;
+  --sun: #ffd27a;
+  --display: 'Gabarito Variable', 'Trebuchet MS', sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--plum); font: 17px/1.55 'Figtree Variable', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, dl, dd, ol { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 700; }
+h3 { font-size: 24px; font-weight: 650; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+svg { display: block; width: 100%; height: auto; }
+.wrap { width: min(1240px, 100% - 2 * max(5vw, 16px)); margin-inline: auto; }
+
+.skip { position: absolute; left: 16px; top: -80px; z-index: 2; padding: 12px 16px; background: var(--plum); color: #fff; }
+.skip:focus { top: 12px; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 8px; background: var(--plum); color: #fff; font: 600 17px/1.2 'Figtree Variable', system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { background: #4a2652; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+
+/* The drawn desk overflows its SVG so it reaches both screen edges. */
+.top { background: var(--coral); overflow-x: clip; }
+.bar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 14px; }
+.bar-top nav { display: flex; flex-wrap: wrap; column-gap: clamp(14px, 3vw, 32px); }
+.bar-top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.bar-top nav a:hover { text-decoration: underline; }
+.langs { display: flex; flex: none; }
+.langs button { min-width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: none; color: inherit; font: 600 16px 'Figtree Variable', system-ui, sans-serif; cursor: pointer; }
+.langs button[aria-pressed='true'] { background: var(--plum); color: #fff; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.hello { align-self: center; padding-block: 24px 64px; }
+h1 { font-size: clamp(42px, 5.2vw, 72px); font-weight: 800; letter-spacing: -0.015em; }
+.role { margin-block: 18px 12px; font: 650 22px/1.25 var(--display); }
+.hello .actions { margin-top: 28px; }
+.scene { overflow: visible; }
+.top::after { content: ''; display: block; height: 24px; margin-top: -1px; background: var(--plum); }
+
+.bar { transform-box: fill-box; transform-origin: bottom; animation: play 1.8s ease-in-out infinite alternate; }
+@keyframes play { from { transform: scaleY(1); } to { transform: scaleY(0.45); } }
+
+.projects { background: var(--plum); color: var(--blush); padding-block: clamp(48px, 7vw, 96px); }
+.featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: 40px; }
+.featured h3 { margin-bottom: 14px; color: var(--sun); font-size: clamp(44px, 6vw, 76px); font-weight: 800; }
+.featured dl { margin-block: 24px 28px; }
+.projects .button { background: var(--coral); color: var(--plum); }
+.projects .button:hover { background: var(--sun); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 80px); margin-top: clamp(48px, 6vw, 80px); }
+.more article { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.more h3 { font-size: 30px; }
+.more a { display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; font-weight: 600; }
+.tech { color: var(--sun); }
+
+dl > div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 12px; padding-block: 8px; }
+dt { font-weight: 700; }
+
+.path { background: var(--blush); padding-top: clamp(48px, 7vw, 96px); }
+.path h2 { max-width: 18em; }
+.path ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; margin-top: 32px; list-style: none; }
+.path li { padding: 28px clamp(18px, 2.4vw, 32px) 36px; }
+.path li:nth-child(1) { min-height: 250px; background: var(--sun); }
+.path li:nth-child(2) { min-height: 330px; background: #ff9c78; }
+.path li:nth-child(3) { min-height: 410px; background: var(--coral); }
+.path li h3 { margin-block: 6px 12px; font-size: 26px; }
+.when { font-weight: 600; }
+
+.know { padding-block: clamp(48px, 7vw, 96px); }
+.know .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(32px, 6vw, 96px); }
+.know h2 { margin-bottom: 24px; font-size: clamp(28px, 3.2vw, 36px); }
+.know dd { font-size: 18px; }
+.course + .course { margin-top: 24px; }
+.course h3 { margin-bottom: 4px; }
+
+.contact { background: var(--coral); padding-block: clamp(48px, 7vw, 96px); }
+.contact p { margin-top: 10px; }
+.email { display: block; width: fit-content; max-width: 100%; margin-block: 24px; font: 750 clamp(22px, 5.4vw, 64px)/1.15 var(--display); overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  .hero, .featured, .know .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hello { padding-block: 20px 0; }
+  .scene { max-width: 620px; margin-inline: auto; }
+  .path ol { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+  .path .wrap { width: 100%; }
+  .path h2 { padding-inline: max(5vw, 16px); }
+  .path li:nth-child(n) { min-height: 0; padding-inline: max(5vw, 16px); }
+}
+@media (max-width: 620px) {
+  .more { grid-template-columns: minmax(0, 1fr); }
+  dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar { animation: none; }
+}
