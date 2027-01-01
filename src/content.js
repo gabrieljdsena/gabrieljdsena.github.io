@@ -16,7 +16,7 @@ export const content = {
     nav: { projects: 'Projetos', path: 'Trajetória', contact: 'Contato' },
     role: 'Desenvolvedor full stack em São Paulo',
     intro:
-      'Na Emdia, trabalho na migração de duas plataformas internas de PHP/Laravel para ASP.NET Core e React. Em casa, desenvolvo meu próprio sistema de música e o painel do meu servidor.',
+      'Na Emdia, trabalho na gestão de plataformas internas e automações com ASP.NET Core, React e PHP/Laravel. Em casa, desenvolvo meu próprio sistema de música e o painel do meu servidor.',
     writeMe: 'Enviar e-mail',
     projectsTitle: 'Projetos pessoais',
     viewCode: 'Ver código',
@@ -88,7 +88,7 @@ export const content = {
     nav: { projects: 'Projects', path: 'Experience', contact: 'Contact' },
     role: 'Full stack developer in São Paulo, Brazil',
     intro:
-      'At Emdia, I work on moving two internal platforms from PHP/Laravel to ASP.NET Core and React. At home, I build my own music system and the dashboard for my server.',
+      'At Emdia, I work on managing internal platforms and automations with ASP.NET Core, React and PHP/Laravel. At home, I build my own music system and the dashboard for my server.',
     writeMe: 'Send an email',
     projectsTitle: 'Personal projects',
     viewCode: 'View code',
