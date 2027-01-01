@@ -46,8 +46,8 @@ export function Modules({ label }) {
       <Box x={-0.3} y={3.7} z={-0.25} w={3.6} d={3.6} h={0.25} tone="slab" />
       {oldBlock.map(([x, y, z]) => <Box key={`${x}${y}${z}`} x={x} y={y + 4} z={z} tone="old" />)}
       <Box x={4.7} y={-0.3} z={-0.25} w={3.6} d={3.6} h={0.25} tone="slab" />
-      {newBlock.map(([x, y, z]) => (
-        <Box key={`${x}${y}${z}`} x={x + 5.08} y={y + 0.08} z={z} w={0.84} d={0.84} h={0.84} tone={pale.has(`${x},${y},${z}`) ? 'pale' : 'hot'} />
+      {newBlock.map(([x, y, z], i) => (
+        <g key={`${x}${y}${z}`} className="lift" style={{ '--z': z }}><g className="build" style={{ animationDelay: `${0.3 + i * 0.14}s` }}><Box x={x + 5.08} y={y + 0.08} z={z} w={0.84} d={0.84} h={0.84} tone={pale.has(`${x},${y},${z}`) ? 'pale' : 'hot'} /></g></g>
       ))}
       <g className="float"><Box x={3.1} y={3.2} z={2.7} w={0.8} d={0.8} h={0.8} tone="old" /></g>
       <g className="float late"><Box x={4.1} y={2.4} z={3.3} w={0.8} d={0.8} h={0.8} tone="hot" /></g>
@@ -65,7 +65,7 @@ function Wave({ x, y, w, n, h, fill }) {
     <g fill={fill}>
       {Array.from({ length: n }, (_, i) => {
         const bar = (levels[i % levels.length] / 70) * h
-        return <rect key={i} x={x + i * step} y={y - bar / 2} width={step * 0.55} height={bar} rx={step * 0.2} />
+        return <rect key={i} className="beat" style={{ animationDelay: `s` }} x={x + i * step} y={y - bar / 2} width={step * 0.55} height={bar} rx={step * 0.2} />
       })}
     </g>
   )
@@ -122,7 +122,7 @@ export function HomeLabArt() {
           <g key={icon} transform={`translate(${x} ${y})`}>
             <rect width="128" height="110" rx="9" fill={main ? '#ff7a1a' : '#2b2826'} />
             <path d={icon} transform="translate(27 29)" fill={main ? '#1a1716' : '#ff9340'} />
-            <circle cx="109" cy="22" r="5" fill={main ? '#1a1716' : '#fff1e4'} />
+            <circle className="pulse" style={{ animationDelay: `${i * 0.4}s` }} cx="109" cy="22" r="5" fill={main ? '#1a1716' : '#fff1e4'} />
             <rect x="16" y="54" width={[70, 58, 82, 64, 76, 54][i]} height="8" rx="4" fill={main ? '#1a1716' : '#c9beb5'} />
             {Array.from({ length: 12 }, (_, b) => (
               <rect key={b} x={16 + b * 8.2} y="78" width="5" height="16" rx="2" fill={main ? '#1a1716' : (i * 5 + b) % 17 === 4 ? '#ff7a1a' : '#6d6661'} />
