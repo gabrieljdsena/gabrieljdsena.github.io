@@ -54,18 +54,34 @@ const Social = () => (
 const hathorShots = { home: hathorHome, songs: hathorSongs }
 const homeLabShots = { dashboard, postgres, terminal }
 
-const Shots = ({ t, project, images }) => (
-  <ul className="shots">
-    {Object.entries(images).map(([id, src]) => (
-      <li key={id}>
-        <External href={src} title={t.openShot}>
-          <img src={src} alt={`${project}: ${t.shots[id]}`} loading="lazy" />
-          <span aria-hidden="true">{t.shots[id]}</span>
-        </External>
-      </li>
-    ))}
-  </ul>
-)
+function Shots({ t, project, images }) {
+  const dialog = useRef(null)
+  const [open, setOpen] = useState(null)
+
+  // The native dialog handles Esc, focus and the backdrop.
+  useEffect(() => {
+    if (open) dialog.current.showModal()
+  }, [open])
+
+  return (
+    <>
+      <ul className="shots">
+        {Object.entries(images).map(([id, src]) => (
+          <li key={id}>
+            <button type="button" title={t.openShot} onClick={() => setOpen(id)}>
+              <img src={src} alt={`${project}: ${t.shots[id]}`} loading="lazy" />
+              <span aria-hidden="true">{t.shots[id]}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog ref={dialog} className="lightbox" aria-label={open ? `${project}: ${t.shots[open]}` : project} onClose={() => setOpen(null)} onClick={() => dialog.current.close()}>
+        {open && <img src={images[open]} alt={`${project}: ${t.shots[open]}`} />}
+        <button type="button" aria-label={t.close}><Icon name="close" /></button>
+      </dialog>
+    </>
+  )
+}
 
 const platformIcons = ['desktop', 'web', 'phone']
 const skillIcons = ['backend', 'frontend', 'data', 'infra']

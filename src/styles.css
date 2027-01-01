@@ -68,10 +68,17 @@ figcaption small { display: block; color: var(--quiet); font-size: 14px; font-we
 .art { display: grid; align-content: center; gap: clamp(20px, 2.4vw, 32px); padding: clamp(20px, 3vw, 40px); background: #262220; }
 .flip .art { order: -1; }
 .shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
-.shots a { display: block; color: var(--quiet); font-size: 14px; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.shots button { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--quiet); font: 500 14px/1.4 'Figtree Variable', system-ui, sans-serif; text-align: left; cursor: zoom-in; }
 .shots img { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 8px; border: 1px solid #443d38; border-radius: 7px; object-fit: cover; object-position: top left; }
-.shots a:hover { color: var(--orange); }
-.shots a:hover img { border-color: var(--orange); }
+.shots button:hover { color: var(--orange); }
+.shots button:hover img { border-color: var(--orange); }
+.lightbox { max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; overflow: visible; cursor: zoom-out; }
+.lightbox::backdrop { background: rgb(0 0 0 / 0.86); }
+.lightbox img { display: block; max-width: 94vw; max-height: 90vh; max-height: 90dvh; }
+.lightbox button { position: fixed; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--panel); color: var(--ink); cursor: pointer; }
+.lightbox button:hover { background: var(--orange); color: var(--bg); }
+html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
 .platforms { display: grid; gap: 14px; }
 .platforms li { display: flex; gap: 14px; }
 .platforms .icon, .course .icon { width: 24px; height: 24px; margin-top: 2px; color: var(--orange); }
