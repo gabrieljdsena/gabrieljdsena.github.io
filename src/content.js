@@ -20,6 +20,9 @@ export const content = {
     writeMe: 'Enviar e-mail',
     projectsTitle: 'Projetos pessoais',
     viewCode: 'Ver código',
+    shotsLabel: 'Telas do MyHomeLab',
+    openShot: 'Abrir imagem em tamanho real',
+    shots: { dashboard: 'Painel', postgres: 'PostgreSQL', terminal: 'Terminal' },
     before: 'Antes',
     after: 'Depois',
     heroAlt: 'Ilustração de um bloco único sendo desmontado e reorganizado em módulos separados.',
@@ -36,7 +39,7 @@ export const content = {
     projects: [
       {
         name: 'MyHomeLab',
-        text: 'Painel para tudo o que roda no meu servidor. Cada serviço aparece com seu estado em tempo real e abre com um clique.',
+        text: 'Painel para tudo o que roda no meu servidor. Cada serviço aparece com seu estado em tempo real e abre com um clique. Também tem terminal no navegador e monitoramento do PostgreSQL.',
         tech: '.NET 10, Dapper, PostgreSQL, React, TypeScript',
         url: repo('MyHomeLab'),
       },
@@ -62,7 +65,7 @@ export const content = {
     skills: [
       ['Back-end', 'C#, ASP.NET Core, PHP, Laravel, Python'],
       ['Front-end', 'React, JavaScript, Tailwind CSS, Blade'],
-      ['Dados', 'MySQL, Redis, Dapper'],
+      ['Dados', 'SQL, Redis'],
       ['Infraestrutura', 'Linux, Docker, Nginx, AWS S3, Azure DevOps'],
     ],
     educationTitle: 'Formação',
@@ -89,6 +92,9 @@ export const content = {
     writeMe: 'Send an email',
     projectsTitle: 'Personal projects',
     viewCode: 'View code',
+    shotsLabel: 'MyHomeLab screens',
+    openShot: 'Open full-size image',
+    shots: { dashboard: 'Dashboard', postgres: 'PostgreSQL', terminal: 'Terminal' },
     before: 'Before',
     after: 'After',
     heroAlt: 'Illustration of one solid block being taken apart and rebuilt as separate modules.',
@@ -105,7 +111,7 @@ export const content = {
     projects: [
       {
         name: 'MyHomeLab',
-        text: 'A dashboard for everything running on my server. Each service shows its live status and opens in one click.',
+        text: 'A dashboard for everything running on my server. Each service shows its live status and opens in one click. It also has an in-browser terminal and PostgreSQL monitoring.',
         tech: '.NET 10, Dapper, PostgreSQL, React, TypeScript',
         url: repo('MyHomeLab'),
       },
@@ -131,7 +137,7 @@ export const content = {
     skills: [
       ['Back end', 'C#, ASP.NET Core, PHP, Laravel, Python'],
       ['Front end', 'React, JavaScript, Tailwind CSS, Blade'],
-      ['Data', 'MySQL, Redis, Dapper'],
+      ['Data', 'SQL, Redis'],
       ['Infrastructure', 'Linux, Docker, Nginx, AWS S3, Azure DevOps'],
     ],
     educationTitle: 'Education',

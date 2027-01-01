@@ -96,44 +96,6 @@ export function HathorArt() {
   )
 }
 
-const services = [
-  'M-9-9h7v7h-7zM2-9h7v7H2zM-9 2h7v7h-7zM2 2h7v7H2z',
-  'M0-11 10-6V2C10 7 5 10 0 12-5 10-10 7-10 2V-6z',
-  'M-11-7h8l3 3h11V9h-22z',
-  'M-7-10 10 0-7 10z',
-  'M-10-9h20v5h-20zM-10-2h20v5h-20zM-10 5h20v5h-20z',
-  'M0-11 11 0 0 11-11 0z',
-]
-
-export function HomeLabArt() {
-  return (
-    <svg viewBox="0 0 560 360" aria-hidden="true">
-      <rect x="20" y="20" width="520" height="320" rx="14" fill="#0d0c0c" />
-      <path d="M34 20h50v320H34a14 14 0 0 1-14-14V34a14 14 0 0 1 14-14z" fill="#2b2826" />
-      <rect x="38" y="42" width="28" height="28" rx="7" fill="#ff7a1a" />
-      {[98, 130, 162].map((y) => <rect key={y} x="42" y={y} width="20" height="6" rx="3" fill="#6d6661" />)}
-      <rect x="108" y="44" width="120" height="12" rx="6" fill="#fff1e4" />
-      <rect x="436" y="40" width="80" height="20" rx="10" fill="#3a3532" />
-      {services.map((icon, i) => {
-        const x = 108 + (i % 3) * 140
-        const y = 84 + Math.floor(i / 3) * 122
-        const main = i === 1
-        return (
-          <g key={icon} transform={`translate(${x} ${y})`}>
-            <rect width="128" height="110" rx="9" fill={main ? '#ff7a1a' : '#2b2826'} />
-            <path d={icon} transform="translate(27 29)" fill={main ? '#1a1716' : '#ff9340'} />
-            <circle cx="109" cy="22" r="5" fill={main ? '#1a1716' : '#fff1e4'} />
-            <rect x="16" y="54" width={[70, 58, 82, 64, 76, 54][i]} height="8" rx="4" fill={main ? '#1a1716' : '#c9beb5'} />
-            {Array.from({ length: 12 }, (_, b) => (
-              <rect key={b} x={16 + b * 8.2} y="78" width="5" height="16" rx="2" fill={main ? '#1a1716' : (i * 5 + b) % 17 === 4 ? '#ff7a1a' : '#6d6661'} />
-            ))}
-          </g>
-        )
-      })}
-    </svg>
-  )
-}
-
 /* ---------- Icons ---------- */
 
 const strokes = {
