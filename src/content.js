@@ -19,6 +19,10 @@ export const content = {
       'Na Emdia, trabalho na migração de duas plataformas internas de PHP/Laravel para ASP.NET Core e React. Em casa, desenvolvo meu próprio sistema de música e o painel do meu servidor.',
     writeMe: 'Enviar e-mail',
     projectsTitle: 'Projetos pessoais',
+    viewCode: 'Ver código',
+    before: 'Antes',
+    after: 'Depois',
+    heroAlt: 'Ilustração de um bloco único sendo desmontado e reorganizado em módulos separados.',
     featured: {
       name: 'Hathor',
       text: 'Sistema de música pessoal com três aplicativos que compartilham a mesma biblioteca: desktop para Windows e Linux, web auto-hospedado e Android nativo. Tem playlists, letras sincronizadas, podcasts e um mix diário montado a partir do histórico.',
@@ -35,12 +39,6 @@ export const content = {
         text: 'Painel para tudo o que roda no meu servidor. Cada serviço aparece com seu estado em tempo real e abre com um clique.',
         tech: '.NET 10, Dapper, PostgreSQL, React, TypeScript',
         url: repo('MyHomeLab'),
-      },
-      {
-        name: 'Spotify to YouTube',
-        text: 'Script que copia uma playlist do Spotify para o YouTube, buscando o vídeo correspondente a cada faixa.',
-        tech: 'Python, Spotify Web API, YouTube Data API',
-        url: repo('spotify_to_youtube'),
       },
     ],
     path: [
@@ -90,6 +88,10 @@ export const content = {
       'At Emdia, I work on moving two internal platforms from PHP/Laravel to ASP.NET Core and React. At home, I build my own music system and the dashboard for my server.',
     writeMe: 'Send an email',
     projectsTitle: 'Personal projects',
+    viewCode: 'View code',
+    before: 'Before',
+    after: 'After',
+    heroAlt: 'Illustration of one solid block being taken apart and rebuilt as separate modules.',
     featured: {
       name: 'Hathor',
       text: 'A personal music system with three apps that share one library: desktop for Windows and Linux, self-hosted web, and native Android. It has playlists, synced lyrics, podcasts and a daily mix built from listening history.',
@@ -106,12 +108,6 @@ export const content = {
         text: 'A dashboard for everything running on my server. Each service shows its live status and opens in one click.',
         tech: '.NET 10, Dapper, PostgreSQL, React, TypeScript',
         url: repo('MyHomeLab'),
-      },
-      {
-        name: 'Spotify to YouTube',
-        text: 'A script that copies a Spotify playlist to YouTube by finding a matching video for each track.',
-        tech: 'Python, Spotify Web API, YouTube Data API',
-        url: repo('spotify_to_youtube'),
       },
     ],
     path: [

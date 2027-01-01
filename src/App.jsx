@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { content, links } from './content.js'
+import { HathorArt, HomeLabArt, Icon, Modules } from './Art.jsx'
 
 function initialLang() {
   try {
@@ -38,6 +39,16 @@ const External = ({ href, children, ...rest }) => (
   <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>
 )
 
+const Social = () => (
+  <>
+    <External className="button ghost" href={links.linkedin}><Icon name="linkedin" />LinkedIn</External>
+    <External className="button ghost" href={links.github}><Icon name="github" />GitHub</External>
+  </>
+)
+
+const platformIcons = ['desktop', 'web', 'phone']
+const skillIcons = ['backend', 'frontend', 'data', 'infra']
+
 export default function App() {
   const [lang, setLang] = useState(initialLang)
   const t = content[lang]
@@ -56,99 +67,128 @@ export default function App() {
     }
   }
 
+  const [homeLab] = t.projects
+
   return (
-    <div className="page">
+    <>
       <a className="skip" href="#main">{t.skip}</a>
 
       <header className="top">
-        <nav aria-label={t.navLabel}>
-          {Object.entries(t.nav).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav>
-        <div className="langs" role="group" aria-label={t.langLabel}>
-          {[['pt', 'PT', 'Português'], ['en', 'EN', 'English']].map(([id, short, full]) => (
-            <button key={id} type="button" aria-label={full} aria-pressed={lang === id} onClick={() => choose(id)}>
-              {short}
-            </button>
-          ))}
+        <div className="wrap">
+          <nav aria-label={t.navLabel}>
+            {Object.entries(t.nav).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+          <div className="langs" role="group" aria-label={t.langLabel}>
+            {[['pt', 'PT', 'Português'], ['en', 'EN', 'English']].map(([id, short, full]) => (
+              <button key={id} type="button" aria-label={full} aria-pressed={lang === id} onClick={() => choose(id)}>
+                {short}
+              </button>
+            ))}
+          </div>
         </div>
       </header>
 
-      <main id="main">
+      <main id="main" className="wrap">
         <section className="hero">
-          <h1>Gabriel Jesus de Sena</h1>
-          <p className="role">{t.role}</p>
-          <p className="intro">{t.intro}</p>
-          <div className="actions">
-            <a className="button" href={`mailto:${links.email}`}>{t.writeMe}</a>
-            <External href={links.linkedin}>LinkedIn</External>
-            <External href={links.github}>GitHub</External>
+          <div>
+            <h1>Gabriel Jesus de Sena</h1>
+            <p className="role">{t.role}</p>
+            <p className="intro">{t.intro}</p>
+            <div className="actions">
+              <a className="button" href={`mailto:${links.email}`}><Icon name="mail" />{t.writeMe}</a>
+              <Social />
+            </div>
           </div>
+          <figure className="panel">
+            <Modules label={t.heroAlt} />
+            <figcaption>
+              <span><small>{t.before}</small>PHP, Laravel</span>
+              <span><small>{t.after}</small>ASP.NET Core, React</span>
+            </figcaption>
+          </figure>
         </section>
 
-        <section id="projects" className="row">
+        <section id="projects">
           <h2>{t.projectsTitle}</h2>
-          <div className="items">
-            <article>
-              <h3><External href={t.featured.url}>{t.featured.name}</External></h3>
-              <p>{t.featured.text}</p>
-              <dl>
-                {t.featured.parts.map(([name, tech]) => (
-                  <div key={name}><dt>{name}</dt><dd>{tech}</dd></div>
-                ))}
-              </dl>
+          <div className="stack">
+            <article className="panel project">
+              <div className="text">
+                <h3>{t.featured.name}</h3>
+                <p>{t.featured.text}</p>
+                <ul className="platforms">
+                  {t.featured.parts.map(([name, tech], i) => (
+                    <li key={name}><Icon name={platformIcons[i]} /><div><strong>{name}</strong><span>{tech}</span></div></li>
+                  ))}
+                </ul>
+                <External className="more" href={t.featured.url} aria-label={`${t.viewCode}: ${t.featured.name}`}>{t.viewCode}<Icon name="arrow" /></External>
+              </div>
+              <div className="art"><HathorArt /></div>
             </article>
-            {t.projects.map((p) => (
-              <article key={p.name}>
-                <h3><External href={p.url}>{p.name}</External></h3>
-                <p>{p.text}</p>
-                <p className="quiet">{p.tech}</p>
-              </article>
-            ))}
+
+            <article className="panel project flip">
+              <div className="text">
+                <h3>{homeLab.name}</h3>
+                <p>{homeLab.text}</p>
+                <ul className="chips">{homeLab.tech.split(', ').map((x) => <li key={x}>{x}</li>)}</ul>
+                <External className="more" href={homeLab.url} aria-label={`${t.viewCode}: ${homeLab.name}`}>{t.viewCode}<Icon name="arrow" /></External>
+              </div>
+              <div className="art"><HomeLabArt /></div>
+            </article>
           </div>
         </section>
 
-        <section id="path" className="row">
+        <section id="path">
           <h2>{t.nav.path}</h2>
-          <div className="items">
+          <ol className="timeline">
             {t.path.toReversed().map((step) => (
-              <article key={step.role}>
-                <h3>{step.role}</h3>
-                <p className="quiet">Emdia, {step.when}</p>
-                <p>{step.text}</p>
-              </article>
+              <li key={step.role}>
+                <p className="when"><strong>Emdia</strong>{step.when}</p>
+                <div className="panel">
+                  <h3>{step.role}</h3>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2>{t.skillsTitle}</h2>
+          <div className="skills">
+            {t.skills.map(([name, list], i) => (
+              <div key={name} className="panel">
+                <h3><Icon name={skillIcons[i]} />{name}</h3>
+                <ul className="chips">{list.split(', ').map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
             ))}
           </div>
         </section>
 
-        <section className="row">
-          <h2>{t.skillsTitle}</h2>
-          <dl>
-            {t.skills.map(([name, list]) => (
-              <div key={name}><dt>{name}</dt><dd>{list}</dd></div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="row">
+        <section>
           <h2>{t.educationTitle}</h2>
-          <div className="items">
+          <div className="skills">
             {t.education.map(([course, school]) => (
-              <article key={course}><h3>{course}</h3><p className="quiet">{school}</p></article>
+              <div key={course} className="panel course">
+                <Icon name="school" />
+                <div><h3>{course}</h3><p>{school}</p></div>
+              </div>
             ))}
           </div>
         </section>
       </main>
 
       <footer id="contact" className="contact">
-        <h2>{t.contactTitle}</h2>
-        <p>{t.contactText}</p>
-        <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
-        <div className="actions">
-          <CopyEmail t={t} />
-          <External href={links.linkedin}>LinkedIn</External>
-          <External href={links.github}>GitHub</External>
+        <div className="wrap">
+          <div>
+            <h2>{t.contactTitle}</h2>
+            <p>{t.contactText}</p>
+          </div>
+          <div>
+            <a className="email" href={`mailto:${links.email}`}>{links.email}</a>
+            <div className="actions"><CopyEmail t={t} /><Social /></div>
+          </div>
         </div>
       </footer>
-    </div>
+    </>
   )
 }
