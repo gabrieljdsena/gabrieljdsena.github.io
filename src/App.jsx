@@ -133,7 +133,9 @@ export default function App() {
             <p className="intro">{t.intro}</p>
             <div className="actions">
               <a className="button" href={`mailto:${links.email}`}><Icon name="mail" />{t.writeMe}</a>
-              <Social />
+              <a className="button ghost" href={t.resumeFile} download><Icon name="download" />{t.resume}</a>
+              <External className="button ghost square" href={links.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" /></External>
+              <External className="button ghost square" href={links.github} aria-label="GitHub" title="GitHub"><Icon name="github" /></External>
             </div>
           </div>
           <figure className="panel">

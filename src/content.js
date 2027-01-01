@@ -18,6 +18,8 @@ export const content = {
     intro:
       'Na Emdia, trabalho na gestão de plataformas internas e automações com ASP.NET Core, React, PHP/Laravel e Python. Em casa, desenvolvo meu próprio sistema de música e o painel do meu servidor.',
     writeMe: 'Enviar e-mail',
+    resume: 'Currículo',
+    resumeFile: 'cv/gabriel-sena-curriculo.pdf',
     projectsTitle: 'Projetos pessoais',
     viewCode: 'Ver código',
     openShot: 'Ampliar imagem',
@@ -90,6 +92,8 @@ export const content = {
     intro:
       'At Emdia, I work on managing internal platforms and automations with ASP.NET Core, React, PHP/Laravel and Python. At home, I build my own music system and the dashboard for my server.',
     writeMe: 'Send an email',
+    resume: 'Résumé',
+    resumeFile: 'cv/gabriel-sena-resume.pdf',
     projectsTitle: 'Personal projects',
     viewCode: 'View code',
     openShot: 'Enlarge image',

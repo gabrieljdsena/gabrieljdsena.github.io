@@ -1,0 +1,15 @@
+@page { size: A4; margin: 13mm 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { max-width: 180mm; margin: auto; color: #1d1a18; font: 9.6pt/1.42 'Figtree Variable', sans-serif; }
+h1 { font-size: 23pt; line-height: 1.1; letter-spacing: -0.02em; }
+.role { margin-top: 1mm; color: #b84a00; font-size: 11.5pt; font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 0 5mm; margin-top: 2mm; }
+a { color: inherit; text-decoration: none; }
+h2 { margin: 4.6mm 0 1.8mm; padding-bottom: 0.8mm; border-bottom: 0.4mm solid #ff7a1a; font-size: 11.5pt; }
+h3 { display: flex; justify-content: space-between; gap: 5mm; font-size: 10pt; break-after: avoid; }
+h3 span { flex: none; color: #5e5651; font-weight: 500; }
+section > div + div { margin-top: 2.6mm; }
+section > div { break-inside: avoid; }
+ul { padding-left: 4.2mm; }
+li { margin-top: 0.5mm; }
+.tech { margin-top: 0.7mm; color: #5e5651; }

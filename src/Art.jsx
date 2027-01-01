@@ -146,6 +146,7 @@ const strokes = {
   infra: 'M7 19a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.300-1A5 5 0 0 1 17 19z',
   school: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6',
   mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+  download: 'M12 3v12M7 10l5 5 5-5M4 20h16',
   close: 'M5 5l14 14M19 5 5 19',
   arrow: 'M7 17 17 7M8 7h9v9',
 }

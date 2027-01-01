@@ -42,6 +42,7 @@ svg { display: block; width: 100%; height: auto; }
 .button:hover { border-color: #ff9a50; background: #ff9a50; }
 .ghost { border-color: #57504a; background: none; color: var(--ink); }
 .ghost:hover { border-color: var(--orange); background: none; color: var(--orange); }
+.square { width: 48px; padding: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 main > section { padding-bottom: clamp(72px, 9vw, 120px); }
