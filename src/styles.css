@@ -66,19 +66,16 @@ figcaption small { display: block; color: var(--quiet); font-size: 14px; font-we
 .project h3 { font-size: clamp(28px, 3vw, 36px); font-weight: 650; }
 .project .text > p { color: #ddd6d0; }
 .art { display: grid; align-items: center; padding: clamp(20px, 3vw, 40px); background: #262220; }
-.showcase { overflow: clip; }
-.showcase .text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px clamp(32px, 5vw, 72px); align-items: start; padding: clamp(24px, 3.6vw, 44px); }
-.showcase h3 { font-size: clamp(28px, 3vw, 36px); font-weight: 650; }
-.showcase .text > p { grid-row: span 2; color: #ddd6d0; }
-.gallery { padding: clamp(16px, 3vw, 40px); background: #262220; }
-.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.tabs button { min-height: 44px; padding: 8px 16px; border: 1px solid #57504a; border-radius: 9px; background: none; color: var(--ink); font: 600 15px 'Figtree Variable', system-ui, sans-serif; cursor: pointer; }
-.tabs button:hover { border-color: var(--orange); color: var(--orange); }
-.tabs button[aria-pressed='true'] { border-color: var(--orange); background: var(--orange); color: var(--bg); }
-.shot { display: block; border: 1px solid #443d38; border-radius: 10px; overflow: clip; background: #0b0b0b; }
-.shot:hover { border-color: var(--orange); }
-.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1311 / 918; object-fit: contain; }
-.shot img[hidden] { display: none; }
+.flip .art { order: -1; }
+.mosaic { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; padding: 12px; border-top: 1px solid var(--line); }
+.mosaic li:first-child { grid-row: span 2; }
+.mosaic a { position: relative; display: block; height: 100%; aspect-ratio: 1311 / 918; border: 1px solid var(--line); border-radius: 8px; overflow: clip; background: #0b0b0b; }
+.mosaic li:first-child a { height: auto; }
+.mosaic li:not(:first-child) a { aspect-ratio: auto; }
+.mosaic a:hover { border-color: var(--orange); }
+.mosaic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.mosaic span { position: absolute; left: 10px; bottom: 10px; padding: 4px 11px; border-radius: 6px; background: var(--bg); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.mosaic a:hover span { background: var(--orange); color: var(--bg); }
 .platforms { display: grid; gap: 14px; }
 .platforms li { display: flex; gap: 14px; }
 .platforms .icon, .course .icon { width: 24px; height: 24px; margin-top: 2px; color: var(--orange); }
@@ -122,8 +119,6 @@ figcaption small { display: block; color: var(--quiet); font-size: 14px; font-we
 @media (max-width: 860px) {
   .hero, .project, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
   .project .art { order: -1; }
-  .showcase .text { grid-template-columns: minmax(0, 1fr); }
-  .showcase .text > p { grid-row: auto; }
   .art svg { max-width: 520px; margin-inline: auto; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 36px; padding-bottom: 32px; }
   .timeline li::before { left: 7px; top: 8px; bottom: -8px; }
@@ -131,6 +126,9 @@ figcaption small { display: block; color: var(--quiet); font-size: 14px; font-we
   .when { padding-top: 0; }
 }
 @media (max-width: 620px) {
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+  .mosaic li:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .mosaic li:not(:first-child) a { aspect-ratio: 1311 / 918; height: auto; }
   .skills { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .hero figure svg { padding: 14px 8px 4px; }
   figcaption span { padding-inline: 16px; }

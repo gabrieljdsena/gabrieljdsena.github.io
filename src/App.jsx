@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { content, links } from './content.js'
-import { HathorArt, Icon, Modules } from './Art.jsx'
+import { HathorArt, HomeLabArt, Icon, Modules } from './Art.jsx'
 import dashboard from './shots/dashboard.png'
 import postgres from './shots/postgres.png'
 import terminal from './shots/terminal.png'
@@ -51,23 +51,18 @@ const Social = () => (
 
 const shots = { dashboard, postgres, terminal }
 
-function Gallery({ t }) {
-  const [current, setCurrent] = useState('dashboard')
-  return (
-    <div className="gallery">
-      <div className="tabs" role="group" aria-label={t.shotsLabel}>
-        {Object.keys(shots).map((id) => (
-          <button key={id} type="button" aria-pressed={current === id} onClick={() => setCurrent(id)}>{t.shots[id]}</button>
-        ))}
-      </div>
-      <External className="shot" href={shots[current]} title={t.openShot}>
-        {Object.entries(shots).map(([id, src]) => (
-          <img key={id} src={src} alt={`MyHomeLab: ${t.shots[id]}`} hidden={current !== id} width="1311" height="918" />
-        ))}
-      </External>
-    </div>
-  )
-}
+const Mosaic = ({ t }) => (
+  <ul className="mosaic" aria-label={t.shotsLabel}>
+    {Object.entries(shots).map(([id, src]) => (
+      <li key={id}>
+        <External href={src} title={t.openShot}>
+          <img src={src} alt={`MyHomeLab: ${t.shots[id]}`} />
+          <span aria-hidden="true">{t.shots[id]}</span>
+        </External>
+      </li>
+    ))}
+  </ul>
+)
 
 const platformIcons = ['desktop', 'web', 'phone']
 const skillIcons = ['backend', 'frontend', 'data', 'infra']
@@ -148,14 +143,15 @@ export default function App() {
               <div className="art"><HathorArt /></div>
             </article>
 
-            <article className="panel showcase">
+            <article className="panel project flip">
               <div className="text">
                 <h3>{homeLab.name}</h3>
                 <p>{homeLab.text}</p>
                 <ul className="chips">{homeLab.tech.split(', ').map((x) => <li key={x}>{x}</li>)}</ul>
                 <External className="more" href={homeLab.url} aria-label={`${t.viewCode}: ${homeLab.name}`}>{t.viewCode}<Icon name="arrow" /></External>
               </div>
-              <Gallery t={t} />
+              <div className="art"><HomeLabArt /></div>
+              <Mosaic t={t} />
             </article>
           </div>
         </section>
