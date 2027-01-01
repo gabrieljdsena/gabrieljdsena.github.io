@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { content, links } from './content.js'
 import { HathorArt, HomeLabArt, Icon, Modules } from './Art.jsx'
+import hathorHome from './shots/hathor-home.jpg'
+import hathorSongs from './shots/hathor-songs.jpg'
 import dashboard from './shots/dashboard.png'
 import postgres from './shots/postgres.png'
 import terminal from './shots/terminal.png'
@@ -49,14 +51,15 @@ const Social = () => (
   </>
 )
 
-const shots = { dashboard, postgres, terminal }
+const hathorShots = { home: hathorHome, songs: hathorSongs }
+const homeLabShots = { dashboard, postgres, terminal }
 
-const Mosaic = ({ t }) => (
-  <ul className="mosaic" aria-label={t.shotsLabel}>
-    {Object.entries(shots).map(([id, src]) => (
+const Shots = ({ t, project, images }) => (
+  <ul className="shots">
+    {Object.entries(images).map(([id, src]) => (
       <li key={id}>
         <External href={src} title={t.openShot}>
-          <img src={src} alt={`MyHomeLab: ${t.shots[id]}`} />
+          <img src={src} alt={`${project}: ${t.shots[id]}`} loading="lazy" />
           <span aria-hidden="true">{t.shots[id]}</span>
         </External>
       </li>
@@ -140,7 +143,7 @@ export default function App() {
                 </ul>
                 <External className="more" href={t.featured.url} aria-label={`${t.viewCode}: ${t.featured.name}`}>{t.viewCode}<Icon name="arrow" /></External>
               </div>
-              <div className="art"><HathorArt /></div>
+              <div className="art"><HathorArt /><Shots t={t} project="Hathor" images={hathorShots} /></div>
             </article>
 
             <article className="panel project flip">
@@ -150,8 +153,7 @@ export default function App() {
                 <ul className="chips">{homeLab.tech.split(', ').map((x) => <li key={x}>{x}</li>)}</ul>
                 <External className="more" href={homeLab.url} aria-label={`${t.viewCode}: ${homeLab.name}`}>{t.viewCode}<Icon name="arrow" /></External>
               </div>
-              <div className="art"><HomeLabArt /></div>
-              <Mosaic t={t} />
+              <div className="art"><HomeLabArt /><Shots t={t} project="MyHomeLab" images={homeLabShots} /></div>
             </article>
           </div>
         </section>
