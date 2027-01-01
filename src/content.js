@@ -55,7 +55,7 @@ export const content = {
       {
         when: 'desde abr 2026',
         role: 'Analista de desenvolvimento full stack Jr',
-        text: 'Modernização dos portais de RH e operacional: APIs REST em ASP.NET Core, telas em React, autenticação com Active Directory e deploy em Linux com Nginx.',
+        text: 'Modernização dos portais de RH e operacional: APIs REST em ASP.NET Core, telas em React, autenticação e automações para Active Directory / LDAP e deploy em Linux com Nginx.',
       },
     ],
     skillsTitle: 'Com o que trabalho',
@@ -70,7 +70,7 @@ export const content = {
       ['Análise e Desenvolvimento de Sistemas', 'Fatec Carapicuíba, 2020 a 2023'],
       ['Técnico em Informática', 'ITB, Barueri, 2017 a 2018'],
     ],
-    contactTitle: 'Fale comigo',
+    contactTitle: 'Entre em contato',
     contactText: 'Por e-mail ou LinkedIn, em português ou inglês.',
     copy: 'Copiar e-mail',
     copied: 'E-mail copiado',
@@ -124,7 +124,7 @@ export const content = {
       {
         when: 'since Apr 2026',
         role: 'Junior full stack developer',
-        text: 'Modernizing the HR and operations portals: REST APIs in ASP.NET Core, React interfaces, Active Directory sign-in, and Linux deployments with Nginx.',
+        text: 'Modernizing the HR and operations portals: REST APIs in ASP.NET Core, React interfaces, authentication and automation for Active Directory / LDAP, and Linux deployments with Nginx.',
       },
     ],
     skillsTitle: 'What I work with',
