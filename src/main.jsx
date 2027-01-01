@@ -1,6 +1,5 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/gabarito'
 import '@fontsource-variable/figtree'
 import './styles.css'
 import App from './App.jsx'

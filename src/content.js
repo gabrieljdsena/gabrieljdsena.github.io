@@ -18,11 +18,7 @@ export const content = {
     intro:
       'Na Emdia, trabalho na migração de duas plataformas internas de PHP/Laravel para ASP.NET Core e React. Em casa, desenvolvo meu próprio sistema de música e o painel do meu servidor.',
     writeMe: 'Enviar e-mail',
-    sceneAlt:
-      'Ilustração de uma mesa de trabalho: monitor com um player de música, headset, um pequeno servidor e a Ponte Estaiada de São Paulo pela janela.',
     projectsTitle: 'Projetos pessoais',
-    viewCode: 'Ver código no GitHub',
-    devicesAlt: 'Ilustração de um computador, um navegador e um celular com a mesma biblioteca de música.',
     featured: {
       name: 'Hathor',
       text: 'Sistema de música pessoal com três aplicativos que compartilham a mesma biblioteca: desktop para Windows e Linux, web auto-hospedado e Android nativo. Tem playlists, letras sincronizadas, podcasts e um mix diário montado a partir do histórico.',
@@ -47,20 +43,19 @@ export const content = {
         url: repo('spotify_to_youtube'),
       },
     ],
-    pathTitle: 'Do atendimento ao desenvolvimento, na mesma empresa',
     path: [
       {
-        when: 'Jun 2024 a mar 2025',
+        when: 'jun 2024 a mar 2025',
         role: 'Operador de atendimento',
         text: 'Negociação de dívidas e atendimento a clientes em alto volume.',
       },
       {
-        when: 'Abr 2025 a mar 2026',
+        when: 'abr 2025 a mar 2026',
         role: 'Analista de TI',
         text: 'Suporte ao time interno, correção de vulnerabilidades e automação de tarefas repetitivas com Batch e PowerShell.',
       },
       {
-        when: 'Desde abr 2026',
+        when: 'desde abr 2026',
         role: 'Analista de desenvolvimento full stack Jr',
         text: 'Modernização dos portais de RH e operacional: APIs REST em ASP.NET Core, telas em React, autenticação com Active Directory e deploy em Linux com Nginx.',
       },
@@ -94,11 +89,7 @@ export const content = {
     intro:
       'At Emdia, I work on moving two internal platforms from PHP/Laravel to ASP.NET Core and React. At home, I build my own music system and the dashboard for my server.',
     writeMe: 'Send an email',
-    sceneAlt:
-      'Illustration of a desk: a monitor with a music player, a headset, a small server, and São Paulo’s cable-stayed bridge through the window.',
     projectsTitle: 'Personal projects',
-    viewCode: 'View code on GitHub',
-    devicesAlt: 'Illustration of a computer, a browser and a phone sharing one music library.',
     featured: {
       name: 'Hathor',
       text: 'A personal music system with three apps that share one library: desktop for Windows and Linux, self-hosted web, and native Android. It has playlists, synced lyrics, podcasts and a daily mix built from listening history.',
@@ -123,7 +114,6 @@ export const content = {
         url: repo('spotify_to_youtube'),
       },
     ],
-    pathTitle: 'From call center to development, at the same company',
     path: [
       {
         when: 'Jun 2024 to Mar 2025',
@@ -136,7 +126,7 @@ export const content = {
         text: 'Support for internal teams, vulnerability fixes, and automation of repetitive tasks with Batch and PowerShell.',
       },
       {
-        when: 'Since Apr 2026',
+        when: 'since Apr 2026',
         role: 'Junior full stack developer',
         text: 'Modernizing the HR and operations portals: REST APIs in ASP.NET Core, React interfaces, Active Directory sign-in, and Linux deployments with Nginx.',
       },
